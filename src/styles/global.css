@@ -4238,3 +4238,8 @@ html[data-perfil] .contato__troca {
     grid-column: auto;
   }
 }
+
+/* Logo de abertura: não aparece parada antes de a animação começar */
+html.js:not(.is-skip) .preloader__logo :is(path, rect, polygon, polyline, line) {
+  opacity: 0;
+}

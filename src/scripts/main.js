@@ -124,7 +124,7 @@ function runPreloader(e) {
     ((n = !!sessionStorage.getItem(`lm-seen`)), (r = localStorage.getItem(`lm-sound`)));
   } catch {}
   if ((r !== `off` && !reduceMotion && ((state.wantSound = !0), armSoundOnGesture()), !t || n || reduceMotion)) {
-    ((state.booted = !0), syncRoot(), e({ instant: !0 }));
+    pronto.then(() => ((state.booted = !0), syncRoot(), e({ instant: !0 })));
     return;
   }
   lenis?.stop();
@@ -140,21 +140,24 @@ function runPreloader(e) {
     let t = e.getTotalLength();
     gsap.set(e, { strokeDasharray: t, strokeDashoffset: t, opacity: 0 });
   });
-  let c = Promise.race([hero?.ready ?? Promise.resolve(), new Promise((e) => setTimeout(e, 7e3))]),
+  // Só segura a logo se a página ainda não montou ou a primeira foto não chegou (no máximo 2,5 s)
+  let c = pronto.then(() =>
+      Promise.race([hero?.ready ?? Promise.resolve(), new Promise((e) => setTimeout(e, 2500))]),
+    ),
     l = gsap.to(i, { opacity: 0.5, duration: 0.9, ease: `sine.inOut`, yoyo: !0, repeat: -1, paused: !0 }),
-    u = 0.085,
-    d = gsap.timeline({ delay: 0.45 });
-  d.fromTo(i, { scale: 0.96 }, { scale: 1, duration: s.length * u + 1.1, ease: `power1.out` }, 0)
-    .set(s, { opacity: 1, stagger: u }, 0.15)
-    .to(s, { strokeDashoffset: 0, duration: 0.6, ease: `power2.inOut`, stagger: u }, 0.15)
+    u = 0.045,
+    d = gsap.timeline();
+  d.fromTo(i, { scale: 0.96 }, { scale: 1, duration: s.length * u + 0.6, ease: `power1.out` }, 0)
+    .set(s, { opacity: 1, stagger: u }, 0.05)
+    .to(s, { strokeDashoffset: 0, duration: 0.5, ease: `power2.inOut`, stagger: u }, 0.05)
     .add(() => {
       (d.pause(),
         l.play(),
         c.then(() => {
           (l.kill(), d.resume());
         }));
-    }, `+=0.25`)
-    .to(i, { autoAlpha: 0, duration: 0.7, ease: `power2.in` })
+    }, `+=0.1`)
+    .to(i, { autoAlpha: 0, duration: 0.4, ease: `power2.in` })
     .add(() => e({ instant: !1 }))
     .to(t, { autoAlpha: 0, duration: 0.9, ease: `power2.out` }, `<`)
     .add(() => {
@@ -228,11 +231,12 @@ function playDeck() {
       let lado = i % 2 ? 1 : -1;
       tl.fromTo(
         c,
-        { xPercent: lado * 140, yPercent: 70, rotation: lado * 5, scale: 1.08, autoAlpha: 0 },
+        { xPercent: lado * 130, yPercent: 0, x: 0, y: 0, rotation: 0, scale: 1.04, autoAlpha: 0 },
         {
           xPercent: 0,
-          yPercent: 0,
-          rotation: c === last ? 0 : lado * (0.8 + ((i * 0.7) % 1.2)),
+          x: (cards.length - 1 - i) * -14,
+          y: (cards.length - 1 - i) * -14,
+          rotation: 0,
           scale: 1,
           autoAlpha: 1,
           duration: 1.4,
@@ -734,16 +738,22 @@ function enterPage(e) {
   playIntro(e);
 }
 var firstLoad = !0;
+var pronto = Promise.resolve();
 async function onPageLoad() {
   syncRoot();
+  let primeira = firstLoad,
+    montou;
+  firstLoad = !1;
+  // Primeira visita: a logo já começa a animar enquanto fontes e página terminam de carregar
+  primeira && ((pronto = new Promise((r) => (montou = r))), runPreloader(enterPage));
   try {
-    await document.fonts.ready;
+    await Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 2500))]);
   } catch {}
   (initPage(),
-    !firstLoad && !location.hash && (window.scrollTo(0, 0), lenis?.scrollTo(0, { immediate: !0, force: !0 })),
+    !primeira && !location.hash && (window.scrollTo(0, 0), lenis?.scrollTo(0, { immediate: !0, force: !0 })),
     lenis?.resize(),
     ScrollTrigger.refresh(),
-    firstLoad ? ((firstLoad = !1), runPreloader(enterPage)) : enterPage({ instant: !0 }));
+    primeira ? montou() : enterPage({ instant: !0 }));
   // Chegou por um link com âncora: posiciona na seção, e de novo depois que as imagens assentam
   let alvo = alvoDoHash(location.hash);
   alvo && (irPara(alvo, !1), setTimeout(() => irPara(alvo, !1), 900));
