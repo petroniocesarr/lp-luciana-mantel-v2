@@ -142,11 +142,11 @@ function runPreloader(e) {
   });
   let c = Promise.race([hero?.ready ?? Promise.resolve(), new Promise((e) => setTimeout(e, 7e3))]),
     l = gsap.to(i, { opacity: 0.5, duration: 0.9, ease: `sine.inOut`, yoyo: !0, repeat: -1, paused: !0 }),
-    u = 0.17,
-    d = gsap.timeline();
-  d.fromTo(i, { scale: 0.96 }, { scale: 1, duration: s.length * u + 1.6, ease: `power1.out` }, 0)
+    u = 0.085,
+    d = gsap.timeline({ delay: 0.45 });
+  d.fromTo(i, { scale: 0.96 }, { scale: 1, duration: s.length * u + 1.1, ease: `power1.out` }, 0)
     .set(s, { opacity: 1, stagger: u }, 0.15)
-    .to(s, { strokeDashoffset: 0, duration: 0.75, ease: `power2.inOut`, stagger: u }, 0.15)
+    .to(s, { strokeDashoffset: 0, duration: 0.6, ease: `power2.inOut`, stagger: u }, 0.15)
     .add(() => {
       (d.pause(),
         l.play(),
@@ -228,11 +228,11 @@ function playDeck() {
       let lado = i % 2 ? 1 : -1;
       tl.fromTo(
         c,
-        { xPercent: lado * 140, yPercent: 70, rotation: lado * 24, scale: 1.12, autoAlpha: 0 },
+        { xPercent: lado * 140, yPercent: 70, rotation: lado * 5, scale: 1.08, autoAlpha: 0 },
         {
           xPercent: 0,
           yPercent: 0,
-          rotation: c === last ? 0 : lado * (3 + ((i * 2.3) % 5)),
+          rotation: c === last ? 0 : lado * (0.8 + ((i * 0.7) % 1.2)),
           scale: 1,
           autoAlpha: 1,
           duration: 1.4,
@@ -452,6 +452,7 @@ function initPage() {
   })),
     bindAcervo(),
     bindEscolher(),
+    bindAncoras(),
     bindTroca(),
     bindPressMore(),
     bindPrints(),
@@ -655,6 +656,25 @@ function bindVideos() {
         }));
     }));
 }
+function irPara(alvo, suave) {
+  // Posição absoluta medida na hora, para não depender do estado interno da rolagem suave
+  let y = Math.max(0, alvo.getBoundingClientRect().top + window.scrollY - (($(`[data-header]`)?.offsetHeight || 0) + 24));
+  lenis ? lenis.scrollTo(y, { immediate: !suave, force: !0, duration: 1.4 }) : window.scrollTo({ top: y });
+}
+function alvoDoHash(hash) {
+  return hash.length > 1 ? document.getElementById(decodeURIComponent(hash.slice(1))) : null;
+}
+function bindAncoras() {
+  $$(`a[href*="#"]`).forEach((a) =>
+    on(a, `click`, (ev) => {
+      let u = new URL(a.href);
+      if (u.pathname !== location.pathname) return;
+      let alvo = alvoDoHash(u.hash);
+      if (!alvo) return;
+      (ev.preventDefault(), toggleMenu(!1), history.replaceState(null, ``, u.hash), irPara(alvo, !reduceMotion));
+    }),
+  );
+}
 function bindMagnetic() {
   $$(`[data-magnetic]`).forEach((e) => {
     if ($$(`[data-magnetic]`, e.parentElement).length > 1) return;
@@ -724,6 +744,9 @@ async function onPageLoad() {
     lenis?.resize(),
     ScrollTrigger.refresh(),
     firstLoad ? ((firstLoad = !1), runPreloader(enterPage)) : enterPage({ instant: !0 }));
+  // Chegou por um link com âncora: posiciona na seção, e de novo depois que as imagens assentam
+  let alvo = alvoDoHash(location.hash);
+  alvo && (irPara(alvo, !1), setTimeout(() => irPara(alvo, !1), 900));
 }
 (initLenis(),
   document.addEventListener(`astro:before-swap`, destroyPage),

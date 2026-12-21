@@ -4206,3 +4206,35 @@ html[data-perfil] .contato__troca {
 .print__foto img {
   max-height: min(60svh, 32rem);
 }
+
+/* ===== VERSÃO 2.2 ===== */
+/* Seta no link da matéria completa */
+.print__link:after {
+  content: '→';
+  margin-left: 0.6rem;
+  font-size: 1.1em;
+  transition: transform 0.4s var(--ease);
+  display: inline-block;
+}
+.print__link:hover:after {
+  transform: translateX(4px);
+}
+/* Categorias: todos os cards do mesmo tamanho e proporção (3 em cima, 2 centralizados embaixo) */
+.cats li,
+.cats li:nth-child(-n + 2) {
+  grid-column: span 2;
+}
+.cats li:nth-child(4) {
+  grid-column: 2 / span 2;
+}
+.cat__foto,
+.cats li:nth-child(-n + 2) .cat__foto {
+  aspect-ratio: 16 / 10;
+}
+@media (width<=48rem) {
+  .cats li,
+  .cats li:nth-child(-n + 2),
+  .cats li:nth-child(4) {
+    grid-column: auto;
+  }
+}
