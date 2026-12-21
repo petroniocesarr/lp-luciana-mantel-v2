@@ -13,7 +13,8 @@ const b = import.meta.env.BASE_URL;
         Luciana Mantel <em>na imprensa</em>.
       </h2>
     </div>
-    <ul class="press__grid" data-stagger>
+    <div class="press__carrossel" data-fade>
+      <ul class="press__faixa">
       <li>
         <button
           type="button"
@@ -85,8 +86,6 @@ const b = import.meta.env.BASE_URL;
           </span>
         </button>
       </li>
-    </ul>
-    <ul class="press__grid press__grid--more" id="press-more" hidden>
       <li>
         <button
           type="button"
@@ -162,10 +161,162 @@ const b = import.meta.env.BASE_URL;
           </span>
         </button>
       </li>
-    </ul>
-    <button type="button" class="link press__toggle" data-press-more aria-expanded="false" aria-controls="press-more">
-      Ver outras matérias
-    </button>
+      <li aria-hidden="true">
+        <button
+          type="button"
+          class="press__card"
+          tabindex="-1"
+          data-print-open="vogue-2024"
+          aria-label="Ampliar matéria da Vogue: Luciana Mantel: a boutique de casas que está movimentando o mercado de luxo"
+        >
+          <span class="press__logo">
+            <img src={`${b}media/imprensa/vogue.svg`} alt="" style="height:1.75rem" loading="lazy" />
+          </span>
+          <span class="press__t">Luciana Mantel: a boutique de casas que está movimentando o mercado de luxo</span>
+          <span class="press__sub">Conheça a boutique especializada em conectar a casa ideal com as maiores produtoras e agências do país</span>
+          <span class="press__more">
+            Ampliar <i aria-hidden="true"></i>
+          </span>
+        </button>
+      </li>
+      <li aria-hidden="true">
+        <button
+          type="button"
+          class="press__card"
+          tabindex="-1"
+          data-print-open="glamour-2022"
+          aria-label="Ampliar matéria da Glamour: Luciana Mantel e o novo olhar para o mercado de filmagens e eventos"
+        >
+          <span class="press__logo">
+            <img src={`${b}media/imprensa/glamour.svg`} alt="" style="height:1.5rem" loading="lazy" />
+          </span>
+          <span class="press__t">Luciana Mantel e o novo olhar para o mercado de filmagens e eventos</span>
+          <span class="press__sub">A empresária conecta marcas e produtoras com os cenários ideias para as histórias que serão contadas</span>
+          <span class="press__more">
+            Ampliar <i aria-hidden="true"></i>
+          </span>
+        </button>
+      </li>
+      <li aria-hidden="true">
+        <button
+          type="button"
+          class="press__card"
+          tabindex="-1"
+          data-print-open="casa-vogue-2021"
+          aria-label="Ampliar matéria da Casa Vogue: Do reality show de Anitta a novelas da Globo: conheça a empresária Luciana Mantel, que aluga imóveis para superproduções"
+        >
+          <span class="press__logo">
+            <img src={`${b}media/imprensa/casa-vogue.svg`} alt="" style="height:2.7rem" loading="lazy" />
+          </span>
+          <span class="press__t">
+            Do reality show de Anitta a novelas da Globo: conheça a empresária Luciana Mantel, que aluga imóveis para
+            superproduções
+          </span>
+          <span class="press__sub">Com mais de 1.500 endereços em seu portfólio, que vão de mansões na cidade a supercasas na praia, ela se especializou em locar espaços para que sirvam de cenário de clipes, filmes, campanhas publicitárias e mais</span>
+          <span class="press__more">
+            Ampliar <i aria-hidden="true"></i>
+          </span>
+        </button>
+      </li>
+      <li aria-hidden="true">
+        <button
+          type="button"
+          class="press__card"
+          tabindex="-1"
+          data-print-open="casa-e-jardim-2021"
+          aria-label="Ampliar matéria da Casa e Jardim: A casa que já hospedou Neymar, Justin Bieber, Rihanna e clipe de Anitta"
+        >
+          <span class="press__logo">
+            <img src={`${b}media/imprensa/casa-e-jardim.svg`} alt="" style="height:1.65rem" loading="lazy" />
+          </span>
+          <span class="press__t">A casa que já hospedou Neymar, Justin Bieber, Rihanna e clipe de Anitta</span>
+          <span class="press__sub">No Rio de Janeiro, o imóvel de 900 m² é considerado ideal para locações envolvendo publicidade, audiovisual e eventos</span>
+          <span class="press__more">
+            Ampliar <i aria-hidden="true"></i>
+          </span>
+        </button>
+      </li>
+      <li aria-hidden="true">
+        <button
+          type="button"
+          class="press__card"
+          tabindex="-1"
+          data-print-open="vogue-2022"
+          aria-label="Ampliar matéria da Vogue: Boutique de luxo especializada em locação de casas se torna foco de procura por marcas internacionais"
+        >
+          <span class="press__logo">
+            <img src={`${b}media/imprensa/vogue.svg`} alt="" style="height:1.75rem" loading="lazy" />
+          </span>
+          <span class="press__t">
+            Boutique de luxo especializada em locação de casas se torna foco de procura por marcas internacionais
+          </span>
+          <span class="press__sub">Comandada por Luciana Mantel, a empresa homônima encurta a busca por propriedades ideais para gravações e eventos</span>
+          <span class="press__more">
+            Ampliar <i aria-hidden="true"></i>
+          </span>
+        </button>
+      </li>
+      <li aria-hidden="true">
+        <button
+          type="button"
+          class="press__card"
+          tabindex="-1"
+          data-print-open="vogue-2021"
+          aria-label="Ampliar matéria da Vogue: Como Luciana Mantel se tornou peça-chave na locação de imóveis para filmagens e eventos"
+        >
+          <span class="press__logo">
+            <img src={`${b}media/imprensa/vogue.svg`} alt="" style="height:1.75rem" loading="lazy" />
+          </span>
+          <span class="press__t">
+            Como Luciana Mantel se tornou peça-chave na locação de imóveis para filmagens e eventos
+          </span>
+          <span class="press__sub">A partir de relato pessoal, conheça a história da profissional responsável por alugar uma ilha para Anitta, mansões para marcas e personalidades</span>
+          <span class="press__more">
+            Ampliar <i aria-hidden="true"></i>
+          </span>
+        </button>
+      </li>
+      <li aria-hidden="true">
+        <button
+          type="button"
+          class="press__card"
+          tabindex="-1"
+          data-print-open="glamour-2021"
+          aria-label="Ampliar matéria da Glamour: Boutique de imóveis especializada em fornecer casas para publicidade, cinema e eventos cresce 150% na pandemia"
+        >
+          <span class="press__logo">
+            <img src={`${b}media/imprensa/glamour.svg`} alt="" style="height:1.5rem" loading="lazy" />
+          </span>
+          <span class="press__t">
+            Boutique de imóveis especializada em fornecer casas para publicidade, cinema e eventos cresce 150% na
+            pandemia
+          </span>
+          <span class="press__sub">Luciana Mantel está há 10 anos no mercado conectando produtoras com os cenários ideais para cada história</span>
+          <span class="press__more">
+            Ampliar <i aria-hidden="true"></i>
+          </span>
+        </button>
+      </li>
+      <li aria-hidden="true">
+        <button
+          type="button"
+          class="press__card"
+          tabindex="-1"
+          data-print-open="lofficiel"
+          aria-label="Ampliar matéria da L’Officiel: Luciana Mantel na revista L’Officiel: Olho de Lince"
+        >
+          <span class="press__logo">
+            <img src={`${b}media/imprensa/lofficiel.svg`} alt="" style="height:1.5rem" loading="lazy" />
+          </span>
+          <span class="press__t">Luciana Mantel na revista L’Officiel: Olho de Lince.</span>
+          <span class="press__sub">A revista destaca o acervo de imóveis da boutique para publicidade, filmagens e eventos corporativos</span>
+          <span class="press__more">
+            Ampliar <i aria-hidden="true"></i>
+          </span>
+        </button>
+      </li>
+      </ul>
+    </div>
     <dialog class="print" data-print="vogue-2024" aria-label="Matéria da Vogue" data-lenis-prevent>
       <button type="button" class="print__close" data-print-close aria-label="Fechar">
         ×

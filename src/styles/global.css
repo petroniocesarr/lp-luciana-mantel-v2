@@ -4026,3 +4026,132 @@ html[data-perfil='tem'] .contato__troca [data-escolher='tem'] {
     width: 100%;
   }
 }
+
+/* ===== VERSÃO 2.1 ===== */
+
+/* Abertura: deck de fotos quadradas, sem menu nem logo por cima */
+.deck {
+  z-index: 80;
+  background: var(--black);
+  place-items: center;
+  display: none;
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+}
+.deck img {
+  aspect-ratio: 1;
+  object-fit: cover;
+  will-change: transform;
+  border-radius: 14px;
+  grid-area: 1 / 1;
+  width: min(62vh, 78vw);
+  height: auto;
+  box-shadow: 0 2rem 5rem #000000b3;
+}
+
+/* Proporção das linhas: títulos e subtítulos equilibrados */
+.h2,
+.display,
+.page-hero h1,
+.cta__title,
+.escolha__pergunta {
+  text-wrap: balance;
+}
+.h2 {
+  font-size: clamp(1.75rem, 3.1vw, 3rem);
+  line-height: 1.12;
+}
+.section__head {
+  max-width: 76rem;
+}
+.lead {
+  text-wrap: pretty;
+  max-width: 38rem;
+  font-size: clamp(1.02rem, 1.12vw, 1.14rem);
+  line-height: 1.6;
+}
+.page-hero h1 {
+  max-width: 22em;
+  font-size: clamp(2.1rem, 4.1vw, 4.1rem);
+}
+.hero__title {
+  max-width: 22em;
+  font-size: clamp(2rem, 3.5vw, 3.6rem);
+}
+.hero__text .lead {
+  max-width: 36rem;
+}
+.cta__title {
+  font-size: clamp(2.2rem, 5vw, 5rem);
+}
+.set__head .lead,
+.cta .lead {
+  text-wrap: balance;
+}
+
+/* Contato: título em uma linha, acima do formulário */
+.contact {
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(2rem, 3vw, 3rem);
+}
+.contact .block__head {
+  text-align: center;
+  justify-items: center;
+  max-width: none;
+  margin-bottom: 0;
+}
+.contact .form {
+  width: 100%;
+  max-width: 56rem;
+  margin-inline: auto;
+}
+/* Caminho já escolhido: o site inteiro segue só essa jornada */
+html[data-perfil] .contato__troca {
+  display: none;
+}
+
+/* Imprensa: carrossel automático em loop */
+.press__carrossel {
+  margin-inline: calc(var(--pad) * -1);
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, #0000, #000 5%, #000 95%, #0000);
+  mask-image: linear-gradient(90deg, #0000, #000 5%, #000 95%, #0000);
+}
+.press__faixa {
+  width: max-content;
+  padding-block: 1rem 1.5rem;
+  animation: 80s linear infinite press-loop;
+  display: flex;
+}
+.press__faixa > li {
+  flex: 0 0 clamp(18rem, 27vw, 25rem);
+  margin-right: clamp(1rem, 1.6vw, 1.75rem);
+  display: flex;
+}
+.press__carrossel:hover .press__faixa,
+.press__carrossel:focus-within .press__faixa {
+  animation-play-state: paused;
+}
+@keyframes press-loop {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .press__faixa {
+    animation: none;
+  }
+  .press__carrossel {
+    overflow-x: auto;
+  }
+}
+
+/* Rodapé: três blocos distribuídos de ponta a ponta */
+@media (width>62rem) {
+  .footer__top {
+    grid-template-columns: auto auto auto;
+    justify-content: space-between;
+    gap: clamp(2rem, 6vw, 8rem);
+  }
+}

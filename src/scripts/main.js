@@ -187,7 +187,6 @@ function playIntro({ instant: e }) {
     );
     return;
   }
-  hero?.fadeIn(e ? 1.2 : 1.4);
   // Capa: primeiro as fotos, uma após a outra; depois o texto entra
   let texto = () => {
     let titulo = $(`[data-hero-title]`),
@@ -211,12 +210,44 @@ function playIntro({ instant: e }) {
       )
       .fromTo(`.hero__scroll`, { opacity: 0 }, { opacity: 1, duration: 1 }, 1.2);
   };
-  if (e || reduceMotion || !hero?.intro) (gsap.delayedCall(n, texto), e && warmRest());
-  else {
-    let feito = !1,
-      vai = () => feito || ((feito = !0), texto());
-    (hero.intro().then(vai), setTimeout(vai, 7e3));
-  }
+  if (e || reduceMotion || !$(`[data-deck]`)) (hero?.fadeIn(1.2), gsap.delayedCall(n, texto), e && warmRest());
+  else playDeck().then(texto);
+}
+// Abertura exclusiva: fotos quadradas chegam e se empilham como um deck; a última abre e vira a capa.
+// Durante a animação não aparece menu nem logo.
+function playDeck() {
+  let deck = $(`[data-deck]`),
+    cards = $$(`img`, deck),
+    head = $(`[data-header]`),
+    last = cards[cards.length - 1];
+  return new Promise((done) => {
+    (gsap.set(deck, { display: `grid`, autoAlpha: 1 }), gsap.set(head, { autoAlpha: 0 }));
+    let cobre = (Math.hypot(window.innerWidth, window.innerHeight) / last.offsetWidth) * 1.02,
+      tl = gsap.timeline({ onComplete: done });
+    cards.forEach((c, i) => {
+      let lado = i % 2 ? 1 : -1;
+      tl.fromTo(
+        c,
+        { xPercent: lado * 140, yPercent: 70, rotation: lado * 24, scale: 1.12, autoAlpha: 0 },
+        {
+          xPercent: 0,
+          yPercent: 0,
+          rotation: c === last ? 0 : lado * (3 + ((i * 2.3) % 5)),
+          scale: 1,
+          autoAlpha: 1,
+          duration: 1.05,
+          ease: EASE,
+        },
+        i * 0.5,
+      );
+    });
+    tl.add(() => hero?.fadeIn(0.4), `+=0.3`)
+      .to(cards.slice(0, -1), { autoAlpha: 0, duration: 0.35 }, `<`)
+      .to(last, { scale: cobre, borderRadius: 0, duration: 1.2, ease: `expo.inOut` }, `<`)
+      .to(deck, { autoAlpha: 0, duration: 0.8, ease: `power2.out` })
+      .set(deck, { display: `none` })
+      .to(head, { autoAlpha: 1, duration: 0.8, clearProps: `opacity,visibility` }, `<`);
+  });
 }
 var pendingSplits = [];
 function revealSplit(e) {
@@ -626,6 +657,7 @@ function bindVideos() {
 }
 function bindMagnetic() {
   $$(`[data-magnetic]`).forEach((e) => {
+    if ($$(`[data-magnetic]`, e.parentElement).length > 1) return;
     (on(e, `mousemove`, (t) => {
       let n = e.getBoundingClientRect();
       gsap.to(e, {
