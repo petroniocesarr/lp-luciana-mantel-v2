@@ -4262,3 +4262,13 @@ html.js:not(.is-skip) .preloader__logo :is(path, rect, polygon, polyline, line) 
 .press__faixa > li {
   will-change: opacity, transform;
 }
+
+/* Imprensa: o card sob o mouse vira o destaque */
+.press__faixa > li {
+  position: relative; /* foco */
+}
+.press__card:hover,
+.press__card:focus-visible {
+  transform: none;
+  box-shadow: 0 1.5rem 3.5rem #000000a6;
+}

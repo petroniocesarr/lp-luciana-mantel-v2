@@ -623,15 +623,22 @@ function bindPressFoco() {
     passo = () => {
       raf = requestAnimationFrame(passo);
       if (!visivel) return;
-      let meio = window.innerWidth / 2,
-        alcance = Math.max(window.innerWidth * 0.5, 1);
+      let meio = window.innerWidth / 2;
       itens.forEach((li) => {
         let r = li.getBoundingClientRect();
-        if (r.right < -50 || r.left > window.innerWidth + 50) return;
-        let d = Math.min(Math.abs(r.left + r.width / 2 - meio) / alcance, 1),
-          k = d * d * (3 - 2 * d);
-        li.style.opacity = (1 - 0.68 * k).toFixed(3);
-        li.style.transform = `scale(${(1 - 0.05 * k).toFixed(4)})`;
+        if (r.right < -80 || r.left > window.innerWidth + 80) return;
+        // Quando o card encosta na borda da tela ele já está invisível: nada aparece cortado
+        let alcance = Math.max(meio - r.width / 2, r.width * 0.9),
+          d = Math.min(Math.abs(r.left + r.width / 2 - meio) / alcance, 1),
+          foco = li.matches(`:hover, :focus-within`),
+          alvoO = foco ? 1 : 1 - Math.pow(d, 2.2),
+          alvoS = foco ? 1.02 : 1 - 0.06 * d;
+        // Transição suave até o alvo (inclusive ao passar o mouse)
+        li._o = li._o === undefined ? alvoO : li._o + (alvoO - li._o) * 0.14;
+        li._s = li._s === undefined ? alvoS : li._s + (alvoS - li._s) * 0.14;
+        li.style.opacity = li._o.toFixed(3);
+        li.style.transform = `scale(${li._s.toFixed(4)})`;
+        li.style.zIndex = foco ? 2 : ``;
       });
     },
     io = new IntersectionObserver(([e]) => {
