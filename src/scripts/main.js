@@ -235,13 +235,13 @@ function playDeck() {
           rotation: c === last ? 0 : lado * (3 + ((i * 2.3) % 5)),
           scale: 1,
           autoAlpha: 1,
-          duration: 1.05,
+          duration: 1.4,
           ease: EASE,
         },
-        i * 0.5,
+        i * 1.1,
       );
     });
-    tl.add(() => hero?.fadeIn(0.4), `+=0.3`)
+    tl.add(() => hero?.fadeIn(0.4), `+=0.7`)
       .to(cards.slice(0, -1), { autoAlpha: 0, duration: 0.35 }, `<`)
       .to(last, { scale: cobre, borderRadius: 0, duration: 1.2, ease: `expo.inOut` }, `<`)
       .to(deck, { autoAlpha: 0, duration: 0.8, ease: `power2.out` })

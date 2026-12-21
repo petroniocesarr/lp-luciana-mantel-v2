@@ -4168,3 +4168,41 @@ html[data-perfil] .contato__troca {
     height: 72%;
   }
 }
+
+/* Imprensa: matéria ampliada com o trecho sobre a Luciana em destaque e texto com rolagem */
+.print__destaque {
+  font-family: Georgia, 'Times New Roman', serif;
+  color: #111;
+  border-left: 3px solid #111;
+  padding-left: 1.1rem;
+  font-size: clamp(1.15rem, 1.7vw, 1.4rem);
+  font-weight: 700;
+  line-height: 1.45;
+}
+.print__texto {
+  gap: 1rem;
+  display: grid;
+}
+.print__texto p {
+  font-family: var(--sans);
+  color: #2b2b2b;
+  font-size: clamp(1rem, 1.15vw, 1.1rem);
+  font-weight: 400;
+  line-height: 1.7;
+}
+.print__link {
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #111;
+  border-bottom: 1px solid #111;
+  justify-self: start;
+  padding-bottom: 0.25rem;
+  font-size: 0.76rem;
+  font-weight: 500;
+}
+.print__link:hover {
+  opacity: 0.6;
+}
+.print__foto img {
+  max-height: min(60svh, 32rem);
+}
