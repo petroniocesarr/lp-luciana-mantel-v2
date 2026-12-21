@@ -9,7 +9,7 @@ export function getStaticPaths() {
 }
 const { c } = Astro.props;
 const b = import.meta.env.BASE_URL;
-const fotos = c.imoveis.map((i) => i.foto);
+const fotos = [c.capa, ...c.imoveis.map((i) => i.foto)];
 ---
 
 <Base
