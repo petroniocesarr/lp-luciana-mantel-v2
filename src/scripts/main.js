@@ -462,6 +462,7 @@ function initPage() {
     bindAncoras(),
     bindTroca(),
     bindPressMore(),
+    bindPressFoco(),
     bindPrints(),
     bindForms(),
     bindVideos(),
@@ -611,6 +612,33 @@ function bindForms() {
       ScrollTrigger.refresh();
     });
   });
+}
+// Imprensa: a matéria que passa pelo centro fica em destaque; as outras recuam aos poucos
+function bindPressFoco() {
+  let box = $(`.press__carrossel`);
+  if (!box || reduceMotion) return;
+  let itens = $$(`.press__faixa > li`, box),
+    visivel = !1,
+    raf = 0,
+    passo = () => {
+      raf = requestAnimationFrame(passo);
+      if (!visivel) return;
+      let meio = window.innerWidth / 2,
+        alcance = Math.max(window.innerWidth * 0.5, 1);
+      itens.forEach((li) => {
+        let r = li.getBoundingClientRect();
+        if (r.right < -50 || r.left > window.innerWidth + 50) return;
+        let d = Math.min(Math.abs(r.left + r.width / 2 - meio) / alcance, 1),
+          k = d * d * (3 - 2 * d);
+        li.style.opacity = (1 - 0.68 * k).toFixed(3);
+        li.style.transform = `scale(${(1 - 0.05 * k).toFixed(4)})`;
+      });
+    },
+    io = new IntersectionObserver(([e]) => {
+      visivel = e.isIntersecting;
+    });
+  (io.observe(box), passo());
+  cleanups.push(() => (cancelAnimationFrame(raf), io.disconnect()));
 }
 function bindPressMore() {
   let e = $(`[data-press-more]`),

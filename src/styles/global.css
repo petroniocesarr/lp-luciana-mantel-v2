@@ -4248,3 +4248,17 @@ html.js:not(.is-skip) .preloader__logo :is(path, rect, polygon, polyline, line) 
 .hero__content:before {
   opacity: var(--sombra, 1);
 }
+
+/* ===== VERSÃO 2.3 ===== */
+/* Imprensa: sem máscara nas laterais; destaque suave para a matéria do centro */
+.press__carrossel {
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+.press__faixa {
+  padding-block: 1.5rem 2rem;
+  animation-duration: 95s;
+}
+.press__faixa > li {
+  will-change: opacity, transform;
+}
