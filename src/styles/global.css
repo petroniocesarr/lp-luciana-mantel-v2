@@ -4272,3 +4272,73 @@ html.js:not(.is-skip) .preloader__logo :is(path, rect, polygon, polyline, line) 
   transform: none;
   box-shadow: 0 1.5rem 3.5rem #000000a6;
 }
+
+/* Imprensa: setas para avançar e voltar */
+.press__faixa.is-js {
+  will-change: transform;
+  animation: none;
+}
+.press__setas {
+  justify-content: center;
+  gap: 0.9rem;
+  margin-top: clamp(1.25rem, 2vw, 2rem);
+  display: flex;
+}
+.seta {
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  place-items: center;
+  width: 3.4rem;
+  height: 3.4rem;
+  transition:
+    background 0.45s var(--ease),
+    border-color 0.45s var(--ease);
+  display: grid;
+}
+.seta i {
+  background: var(--white);
+  width: 1.15rem;
+  height: 1px;
+  transition:
+    transform 0.45s var(--ease),
+    background 0.45s var(--ease);
+  position: relative;
+}
+.seta i:after {
+  content: '';
+  border-top: 1px solid var(--white);
+  border-right: 1px solid var(--white);
+  width: 0.45rem;
+  height: 0.45rem;
+  transition: border-color 0.45s var(--ease);
+  position: absolute;
+  top: 50%;
+  right: 0;
+  transform: translateY(-50%) rotate(45deg);
+}
+.seta--prev i {
+  transform: scaleX(-1);
+}
+.seta:hover,
+.seta:focus-visible {
+  background: var(--white);
+  border-color: var(--white);
+}
+.seta:hover i,
+.seta:focus-visible i {
+  background: var(--black);
+  transform: translateX(3px);
+}
+.seta--prev:hover i,
+.seta--prev:focus-visible i {
+  transform: scaleX(-1) translateX(3px);
+}
+.seta:hover i:after,
+.seta:focus-visible i:after {
+  border-color: var(--black);
+}
+@media (prefers-reduced-motion: reduce) {
+  .press__carrossel {
+    overflow: hidden;
+  }
+}

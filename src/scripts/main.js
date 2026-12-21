@@ -615,15 +615,27 @@ function bindForms() {
 }
 // Imprensa: a matéria que passa pelo centro fica em destaque; as outras recuam aos poucos
 function bindPressFoco() {
-  let box = $(`.press__carrossel`);
-  if (!box || reduceMotion) return;
-  let itens = $$(`.press__faixa > li`, box),
+  let box = $(`.press__carrossel`),
+    faixa = box && $(`.press__faixa`, box);
+  if (!faixa) return;
+  let itens = $$(`:scope > li`, faixa),
+    st = { x: 0 },
     visivel = !1,
     raf = 0,
+    antes = performance.now(),
+    VOLTA = 95, // segundos para passar por todas as matérias
+    passoCard = () => itens[0].offsetWidth + (parseFloat(getComputedStyle(itens[0]).marginRight) || 0),
     passo = () => {
       raf = requestAnimationFrame(passo);
+      let agora = performance.now(),
+        dt = Math.min(agora - antes, 100) / 1000;
+      antes = agora;
       if (!visivel) return;
-      let meio = window.innerWidth / 2;
+      let meia = faixa.scrollWidth / 2,
+        meio = window.innerWidth / 2;
+      // Anda sozinho, e para enquanto o mouse (ou o foco) está em uma matéria
+      if (!reduceMotion && !box.matches(`:hover, :focus-within`)) st.x += (meia / VOLTA) * dt;
+      faixa.style.transform = `translate3d(${-(((st.x % meia) + meia) % meia).toFixed(2)}px, 0, 0)`;
       itens.forEach((li) => {
         let r = li.getBoundingClientRect();
         if (r.right < -80 || r.left > window.innerWidth + 80) return;
@@ -631,9 +643,10 @@ function bindPressFoco() {
         let alcance = Math.max(meio - r.width / 2, r.width * 0.9),
           d = Math.min(Math.abs(r.left + r.width / 2 - meio) / alcance, 1),
           foco = li.matches(`:hover, :focus-within`),
-          alvoO = foco ? 1 : 1 - Math.pow(d, 2.2),
+          // Laterais com opacidade reduzida (sem sumir); o card só some à medida que sai da tela
+          naTela = Math.max(0, Math.min(r.right, window.innerWidth) - Math.max(r.left, 0)) / r.width,
+          alvoO = foco ? 1 : (1 - 0.55 * Math.pow(d, 1.6)) * Math.min(1, naTela * 1.15),
           alvoS = foco ? 1.02 : 1 - 0.06 * d;
-        // Transição suave até o alvo (inclusive ao passar o mouse)
         li._o = li._o === undefined ? alvoO : li._o + (alvoO - li._o) * 0.14;
         li._s = li._s === undefined ? alvoS : li._s + (alvoS - li._s) * 0.14;
         li.style.opacity = li._o.toFixed(3);
@@ -643,9 +656,26 @@ function bindPressFoco() {
     },
     io = new IntersectionObserver(([e]) => {
       visivel = e.isIntersecting;
-    });
+    }),
+    // Setas: uma matéria por clique, para qualquer lado
+    destino = null,
+    mover = (lado) => {
+      // Cliques seguidos somam: parte do destino anterior se ainda estiver a caminho
+      let de = destino !== null ? destino : st.x;
+      destino = (Math.round(de / passoCard()) + lado) * passoCard();
+      gsap.to(st, {
+        x: destino,
+        duration: reduceMotion ? 0 : 0.9,
+        ease: EASE,
+        overwrite: !0,
+        onComplete: () => (destino = null),
+      });
+    };
+  faixa.classList.add(`is-js`);
+  $$(`[data-press-prev]`).forEach((b) => on(b, `click`, () => mover(-1)));
+  $$(`[data-press-next]`).forEach((b) => on(b, `click`, () => mover(1)));
   (io.observe(box), passo());
-  cleanups.push(() => (cancelAnimationFrame(raf), io.disconnect()));
+  cleanups.push(() => (cancelAnimationFrame(raf), io.disconnect(), gsap.killTweensOf(st)));
 }
 function bindPressMore() {
   let e = $(`[data-press-more]`),
