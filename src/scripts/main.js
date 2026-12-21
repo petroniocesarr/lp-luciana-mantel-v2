@@ -231,12 +231,12 @@ function playDeck() {
       let lado = i % 2 ? 1 : -1;
       tl.fromTo(
         c,
-        { xPercent: lado * 130, yPercent: 0, x: 0, y: 0, rotation: 0, scale: 1.04, autoAlpha: 0 },
+        { xPercent: lado * 130, yPercent: 0, x: 0, y: 0, rotation: lado * 8, scale: 1.04, autoAlpha: 0 },
         {
           xPercent: 0,
           x: (cards.length - 1 - i) * -14,
           y: (cards.length - 1 - i) * -14,
-          rotation: 0,
+          rotation: c === last ? 0 : [-5, 3.5, -2.5, 4.5, -3.5][i % 5], // cada foto para em um ângulo próprio
           scale: 1,
           autoAlpha: 1,
           duration: 1.4,
