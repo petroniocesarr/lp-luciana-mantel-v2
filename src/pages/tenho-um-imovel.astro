@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/comum/PageHero.astro';
+import SecaoHow from '../components/home/SecaoHow.astro';
+import SecaoFaq from '../components/home/SecaoFaq.astro';
+import CtaApresentar from '../components/home/CtaApresentar.astro';
+import { linkCadastro } from '../data/contatos';
+---
+
+<Base
+  title="Tenho um imóvel | Luciana Mantel"
+  description="Apresente o seu imóvel aos mercados publicitário, audiovisual e de eventos. Cadastrar não tem custo."
+  path="tenho-um-imovel/"
+  perfil="tem"
+>
+  <PageHero
+    fotos={['im05.webp', 'im11.webp', 'im07.webp', 'im13.webp']}
+    eyebrow="Tenho um imóvel"
+    titulo="Você tem um imóvel e gostaria de <em>rentabilizá-lo?</em>"
+    texto="Apresentamos o seu imóvel aos mercados publicitário, audiovisual e de eventos."
+  >
+    <div class="page-hero__actions" data-fade>
+      <a class="btn btn--destaque" href={linkCadastro} target="_blank" rel="noopener" data-magnetic>
+        Quero cadastrar meu imóvel <i class="btn__arrow" />
+      </a>
+    </div>
+  </PageHero>
+  <SecaoHow />
+  <SecaoFaq />
+  <CtaApresentar />
+</Base>

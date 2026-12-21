@@ -1,5 +1,5 @@
 ---
-import { linkBriefing, linkCadastro } from '../../data/contatos';
+import { email, instagram, producoes, proprietarios } from '../../data/contatos';
 const b = import.meta.env.BASE_URL;
 ---
 
@@ -67,18 +67,21 @@ const b = import.meta.env.BASE_URL;
     <div>
       <h3>Contato</h3>
       <ul>
-        <li data-so="quer">
-          <a href={linkBriefing} target="_blank" rel="noopener">
-            Enviar briefing
-          </a>
-        </li>
-        <li data-so="tem">
-          <a href={linkCadastro} target="_blank" rel="noopener">
-            Quero cadastrar meu imóvel
+        <li>
+          <a href={producoes.link} target="_blank" rel="noopener">
+            Produções e eventos: WhatsApp {producoes.visivel}
           </a>
         </li>
         <li>
-          <a href="https://www.instagram.com/luciana.mantel" target="_blank" rel="noopener">
+          <a href={proprietarios.link} target="_blank" rel="noopener">
+            Proprietários: WhatsApp {proprietarios.visivel}
+          </a>
+        </li>
+        <li>
+          <a href={`mailto:${email}`}>{email}</a>
+        </li>
+        <li>
+          <a href={instagram} target="_blank" rel="noopener">
             Instagram @luciana.mantel
           </a>
         </li>

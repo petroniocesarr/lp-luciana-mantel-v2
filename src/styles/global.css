@@ -3692,3 +3692,337 @@ html.gate-open .escolha__card {
     flex: 1;
   }
 }
+
+/* ===== VERSÃO 2 (reunião de 21/12) ===== */
+
+/* Fontes maiores no site inteiro: referência notebook 1920×1080 e celular */
+html {
+  font-size: 112.5%;
+}
+@media (width<=48rem) {
+  html {
+    font-size: 106.25%;
+  }
+}
+.lead {
+  font-size: clamp(1.05rem, 1.3vw, 1.22rem);
+}
+.eyebrow,
+.plaque {
+  font-size: 0.78rem;
+}
+.hero__actions .btn {
+  font-size: 0.72rem;
+}
+.passos p,
+.about__text p,
+.faq__resposta {
+  font-size: clamp(1.08rem, 1.2vw, 1.2rem);
+  line-height: 1.65;
+}
+.footer__top li {
+  font-size: 1rem;
+}
+.footer__bottom {
+  font-size: 0.72rem;
+}
+
+/* Capa: logo, título e texto entram depois das fotos */
+.hero__title {
+  max-width: 17em;
+}
+
+/* Heros das páginas internas: fotos que trocam sozinhas, com zoom lento */
+.page-hero__bg img {
+  opacity: 0;
+  transition: opacity 1.6s cubic-bezier(0.4, 0, 0.2, 1);
+  position: absolute;
+  inset: 0;
+}
+.page-hero__bg img.is-on {
+  opacity: 1;
+  animation: 9s linear forwards kenburns;
+}
+.page-hero__actions {
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  display: flex;
+}
+.page-hero__voltar {
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-size: 0.78rem;
+}
+.page-hero__voltar:before {
+  content: '← ';
+}
+
+/* Boutique: três blocos curtos */
+.pilares {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.5rem, 3vw, 3.5rem);
+  display: grid;
+}
+.pilares li {
+  border-top: 1px solid var(--line);
+  align-content: start;
+  gap: 0.9rem;
+  padding-top: 1.5rem;
+  display: grid;
+}
+.pilares b {
+  letter-spacing: 0.2em;
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 400;
+}
+.pilares h3 {
+  font-family: var(--serif);
+  font-size: clamp(1.5rem, 2.1vw, 2.1rem);
+  font-weight: 400;
+  line-height: 1.1;
+}
+.pilares p {
+  color: var(--muted);
+  font-size: clamp(1.05rem, 1.2vw, 1.2rem);
+  line-height: 1.6;
+}
+.boutique + .nome .about {
+  padding-top: 0;
+}
+
+/* Retrato: Luciana e a cadeira inteiras, sem corte */
+.about__photo {
+  aspect-ratio: 1400 / 1540;
+  align-self: center;
+  height: auto;
+  min-height: 0;
+}
+.about__photo img {
+  object-position: 50% 50%;
+}
+
+/* Escolha do caminho, agora no fim da home */
+.caminhos {
+  border-top: 1px solid var(--line);
+}
+.caminhos__pergunta {
+  text-align: center;
+  margin-bottom: clamp(2rem, 4vw, 3.5rem);
+}
+.caminhos .escolha__cards {
+  flex: none;
+  max-width: 68rem;
+  max-height: none;
+  margin: 0 auto;
+}
+.caminhos .escolha__foto {
+  aspect-ratio: 16 / 10;
+  flex: none;
+  min-height: 0;
+}
+.caminhos .escolha__desc {
+  color: var(--muted);
+}
+
+/* Galeria: um card por categoria */
+.cats {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: clamp(1.25rem, 2vw, 2.25rem) clamp(1rem, 1.6vw, 1.75rem);
+  display: grid;
+}
+.cats li {
+  grid-column: span 2;
+}
+.cats li:nth-child(-n + 2) {
+  grid-column: span 3;
+}
+.cat {
+  gap: 1rem;
+  display: grid;
+}
+.cat__foto {
+  aspect-ratio: 16 / 10;
+  background: var(--ink);
+  border-radius: 12px;
+  display: block;
+  overflow: hidden;
+}
+.cats li:nth-child(-n + 2) .cat__foto {
+  aspect-ratio: 16 / 9;
+}
+.cat__foto img {
+  object-fit: cover;
+  width: 100%;
+  height: 100%;
+  transition: transform 1.2s var(--ease);
+}
+.cat:hover .cat__foto img,
+.cat:focus-visible .cat__foto img {
+  transform: scale(1.05);
+}
+.cat__nome {
+  font-family: var(--serif);
+  font-size: clamp(1.4rem, 2.2vw, 2.1rem);
+  line-height: 1.1;
+}
+
+/* Dentro da categoria: blocos clicáveis, identificados pelo código */
+.houses li {
+  display: flex;
+}
+button.house {
+  color: var(--white);
+  text-align: left;
+  cursor: pointer;
+  width: 100%;
+  padding: 0;
+  transition: border-color 0.5s var(--ease);
+}
+button.house:hover,
+button.house:focus-visible {
+  border-color: var(--white);
+}
+.house img {
+  transition: transform 1.2s var(--ease);
+}
+button.house:hover img {
+  transform: scale(1.04);
+}
+.house__codigo {
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  padding: 1rem 1.25rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+.houses__fim {
+  justify-content: center;
+  margin-top: clamp(2.5rem, 4vw, 4rem);
+  display: flex;
+}
+.casa__ficha {
+  background: var(--ink);
+  color: var(--white);
+  border-radius: 12px;
+  width: min(68rem, 92vw);
+  margin: auto;
+  overflow: hidden;
+}
+.casa__ficha img {
+  width: 100%;
+  height: auto;
+}
+.casa__texto {
+  justify-items: start;
+  gap: 0.9rem;
+  padding: 1.5rem clamp(1.25rem, 2.5vw, 2.25rem) 2rem;
+  display: grid;
+}
+.casa__codigo {
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+.casa__nome {
+  font-family: var(--serif);
+  font-size: clamp(1.3rem, 2vw, 1.9rem);
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+/* Imprensa: mais texto e letra maior */
+.press__grid > li {
+  flex-basis: calc((100% - var(--gap)) / 2);
+}
+.press__t {
+  font-size: clamp(1.25rem, 1.5vw, 1.55rem);
+}
+.press__sub {
+  color: #0a0a0ad1;
+  font-size: clamp(1rem, 1.1vw, 1.1rem);
+  font-weight: 400;
+  line-height: 1.55;
+}
+.press__more {
+  font-size: 0.76rem;
+}
+.print__sub {
+  font-size: 1.1rem;
+}
+
+/* Contato: um formulário por vez */
+.contato__troca {
+  padding: clamp(2rem, 4vw, 3rem) var(--pad) 0;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+  display: flex;
+}
+.contato__troca button {
+  border: 1px solid var(--line);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  border-radius: 999px;
+  min-height: 2.75rem;
+  padding: 0 1.4rem;
+  font-size: 0.78rem;
+  transition:
+    background 0.4s,
+    color 0.4s;
+}
+html:not([data-perfil='tem']) .contato__troca [data-escolher='quer'],
+html[data-perfil='tem'] .contato__troca [data-escolher='tem'] {
+  background: var(--white);
+  color: var(--black);
+}
+
+/* Rodapé: marca, navegação e contato */
+@media (width>62rem) {
+  .footer__top {
+    grid-template-columns: 1.5fr 1fr 1.6fr;
+  }
+}
+
+@media (width<=48rem) {
+  .pilares,
+  .cats {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .cats li,
+  .cats li:nth-child(-n + 2) {
+    grid-column: auto;
+  }
+  .press__grid > li {
+    flex-basis: 100%;
+  }
+  .caminhos .escolha__titulo,
+  .caminhos .escolha__desc {
+    white-space: normal;
+  }
+}
+
+/* Ficha do imóvel ampliada */
+.print.casa {
+  background: var(--ink);
+  width: min(68rem, 100vw - 2rem);
+}
+.casa__ficha {
+  width: 100%;
+}
+.print.casa .print__close {
+  border: 1px solid var(--line);
+}
+/* Capa no celular: um botão por linha */
+@media (width<=48rem) {
+  .hero .hero__actions {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+  }
+  .hero .hero__actions .btn {
+    justify-content: center;
+    width: 100%;
+  }
+}

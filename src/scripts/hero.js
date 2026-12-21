@@ -150,14 +150,14 @@ export function createHero(e, { reduce: t = !1 } = {}) {
   function A() {
     (v?.kill(), (v = gsap.delayedCall(HOLD, () => j((c + 1) % s.length))), d || v.pause());
   }
-  function j(e) {
+  function j(e, dur = FADE, cb = null) {
     if (u || e === c) return;
     ((u = !0), (l = e));
     let t = s[c],
       n = s[e];
     (k(e), v?.kill());
     let r = () => {
-      (w(t), (c = e), (u = !1), y && ((g.uniforms.tA.value = n.tex), (g.uniforms.uProgress.value = 0)), A());
+      (w(t), (c = e), (u = !1), y && ((g.uniforms.tA.value = n.tex), (g.uniforms.uProgress.value = 0)), cb ? cb() : A());
       let r = s[(e + 1) % s.length];
       (x(r), S(r));
     };
@@ -169,9 +169,9 @@ export function createHero(e, { reduce: t = !1 } = {}) {
           gsap.fromTo(
             g.uniforms.uProgress,
             { value: 0 },
-            { value: 1, duration: FADE, ease: `sine.inOut`, onComplete: r },
+            { value: 1, duration: dur, ease: `sine.inOut`, onComplete: r },
           ))
-        : (i.forEach((t, n) => t.classList.toggle(`is-active`, n === e)), gsap.delayedCall(1.8, r));
+        : (i.forEach((t, n) => t.classList.toggle(`is-active`, n === e)), gsap.delayedCall(cb ? 0.7 : 1.8, r));
     });
   }
   let M = new IntersectionObserver(([e]) => {
@@ -211,5 +211,22 @@ export function createHero(e, { reduce: t = !1 } = {}) {
       }),
       y && (gsap.killTweensOf(g.uniforms.uProgress), h.getExtension(`WEBGL_lose_context`)?.loseContext()));
   }
-  return { start: R, destroy: ee, firstReady: P, ready: I, fadeIn: L };
+  // Abertura: as fotos surgem uma após a outra, rápido, e depois a troca segue no ritmo normal
+  function intro(fade = 0.5, hold = 0.28) {
+    return P.then(
+      () =>
+        new Promise((done) => {
+          R();
+          let k = 1,
+            next = () => {
+              if (k >= s.length) return (A(), done());
+              v?.kill();
+              v = gsap.delayedCall(hold, () => j(k++, fade, next));
+            };
+          next();
+        }),
+    );
+  }
+  P.then(() => s.slice(1).forEach(x));
+  return { start: R, destroy: ee, firstReady: P, ready: I, fadeIn: L, intro };
 }

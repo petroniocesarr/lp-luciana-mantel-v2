@@ -1,18 +1,11 @@
 ---
 import Base from '../layouts/Base.astro';
-import Gate from '../components/home/Gate.astro';
 import Hero from '../components/home/Hero.astro';
 import Partners from '../components/comum/Partners.astro';
-import Manifesto from '../components/home/Manifesto.astro';
-import SecaoHow from '../components/home/SecaoHow.astro';
-import ConteACena from '../components/home/ConteACena.astro';
-import Acervo from '../components/home/Acervo.astro';
-import SecaoSet from '../components/home/SecaoSet.astro';
+import Boutique from '../components/home/Boutique.astro';
 import PorTrasDoNome from '../components/home/PorTrasDoNome.astro';
 import SecaoPress from '../components/home/SecaoPress.astro';
-import SecaoFaq from '../components/home/SecaoFaq.astro';
-import CtaApresentar from '../components/home/CtaApresentar.astro';
-import CtaBriefing from '../components/home/CtaBriefing.astro';
+import Escolha from '../components/home/Escolha.astro';
 import seo from '../data/seo-home.json';
 const b = import.meta.env.BASE_URL;
 ---
@@ -31,17 +24,10 @@ const b = import.meta.env.BASE_URL;
     imagesizes="100vw"
     fetchpriority="high"
   />
-  <Gate />
   <Hero />
   <Partners />
-  <Manifesto />
-  <SecaoHow />
-  <ConteACena />
-  <Acervo />
-  <SecaoSet />
+  <Boutique />
   <PorTrasDoNome />
   <SecaoPress />
-  <SecaoFaq />
-  <CtaApresentar />
-  <CtaBriefing />
+  <Escolha />
 </Base>

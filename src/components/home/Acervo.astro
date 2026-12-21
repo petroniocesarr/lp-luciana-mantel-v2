@@ -1,102 +1,17 @@
 ---
-const b = import.meta.env.BASE_URL;
+import CategoriasGrid from '../imoveis/CategoriasGrid.astro';
 ---
 
-<section class="acervo" data-so="quer" data-acervo aria-labelledby="acervo-t">
-  <div class="acervo__head">
-    <div class="section__head" style="margin-bottom:0">
+<section class="section acervo-grade" aria-labelledby="acervo-t">
+  <div class="wrap">
+    <div class="section__head">
       <p class="eyebrow" data-fade>
         <span data-num></span> O acervo
       </p>
-      <h2 class="h2 acervo__titulo" id="acervo-t" data-split>
+      <h2 class="h2" id="acervo-t" data-split>
         Um acervo, <em>mil possibilidades</em>.
       </h2>
     </div>
-    <div class="acervo__nav">
-      <button
-        type="button"
-        class="acervo__arrow acervo__arrow--prev"
-        data-acervo-prev
-        aria-label="Ver imóveis anteriores"
-      >
-        <i></i>
-      </button>
-      <button type="button" class="acervo__arrow" data-acervo-next aria-label="Ver próximos imóveis">
-        <i></i>
-      </button>
-    </div>
-  </div>
-  <div class="acervo__track" data-acervo-track data-lenis-prevent-horizontal>
-    <a class="work" href={`${b}imoveis/#apartamentos`}>
-      <div class="work__media" data-img-reveal>
-        <img
-          src={`${b}media/img/im07.webp`}
-          alt="Apartamento de pé-direito duplo com varanda e vista para a cidade"
-          width="1344"
-          height="756"
-          loading="lazy"
-          decoding="async"
-        />
-      </div>
-      <h3 class="work__name">Apartamentos</h3>
-    </a>
-    <a class="work" href={`${b}imoveis/#casas-na-cidade`}>
-      <div class="work__media" data-img-reveal>
-        <img
-          src={`${b}media/img/im03.webp`}
-          alt="Casa contemporânea de dia, com piscina de borda infinita e vista para a cidade"
-          width="1344"
-          height="756"
-          loading="lazy"
-          decoding="async"
-        />
-      </div>
-      <h3 class="work__name">Casas na cidade</h3>
-    </a>
-    <a class="work" href={`${b}imoveis/#casas-de-praia`}>
-      <div class="work__media" data-img-reveal>
-        <img
-          src={`${b}media/img/lm30.webp`}
-          alt="Piscina de pedra verde com borda infinita de frente para o mar e coqueiros"
-          width="1376"
-          height="768"
-          loading="lazy"
-          decoding="async"
-        />
-        <video data-hover-video muted loop playsinline preload="none" src={`${b}media/video/lm30.mp4`}></video>
-      </div>
-      <h3 class="work__name">Casas de praia</h3>
-    </a>
-    <a class="work" href={`${b}imoveis/#casas-de-campo`}>
-      <div class="work__media" data-img-reveal>
-        <img
-          src={`${b}media/img/im14.webp`}
-          alt="Sala com parede de pedra e vista para colinas e lago"
-          width="1344"
-          height="756"
-          loading="lazy"
-          decoding="async"
-        />
-      </div>
-      <h3 class="work__name">Casas de campo</h3>
-    </a>
-    <a class="work" href={`${b}imoveis/#sitios-e-fazendas`}>
-      <div class="work__media" data-img-reveal>
-        <img
-          src={`${b}media/img/im13.webp`}
-          alt="Sede de fazenda com palmeiras, fonte e cavalos no gramado"
-          width="1344"
-          height="756"
-          loading="lazy"
-          decoding="async"
-        />
-      </div>
-      <h3 class="work__name">Sítios e fazendas</h3>
-    </a>
-  </div>
-  <div class="acervo__foot" data-fade>
-    <a class="btn btn--solid" href={`${b}imoveis/`} data-magnetic>
-      Explorar locações <i class="btn__arrow"></i>
-    </a>
+    <CategoriasGrid />
   </div>
 </section>

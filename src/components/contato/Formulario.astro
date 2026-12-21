@@ -1,9 +1,13 @@
 ---
-import { email, instagram, producoes, proprietarios } from '../../data/contatos';
+import { producoes, proprietarios } from '../../data/contatos';
 ---
 
 <div class="contato__caminhos">
-  <section class="block" id="briefing" aria-labelledby="form-t" data-caminho="quer">
+  <div class="contato__troca" role="group" aria-label="Escolha o seu caminho">
+    <button type="button" data-escolher="quer">Preciso de um imóvel</button>
+    <button type="button" data-escolher="tem">Tenho um imóvel</button>
+  </div>
+  <section class="block" id="briefing" aria-labelledby="form-t" data-so="quer">
     <div class="wrap contact">
       <div class="block__head">
         <p class="eyebrow" data-fade>
@@ -71,7 +75,7 @@ import { email, instagram, producoes, proprietarios } from '../../data/contatos'
     </div>
   </section>
 
-  <section class="block" id="cadastro" aria-labelledby="cadastro-t" data-caminho="tem">
+  <section class="block" id="cadastro" aria-labelledby="cadastro-t" data-so="tem">
     <div class="wrap contact">
       <div class="block__head">
         <p class="eyebrow" data-fade>
@@ -167,37 +171,3 @@ import { email, instagram, producoes, proprietarios } from '../../data/contatos'
   </section>
 </div>
 
-<section class="block" aria-labelledby="canais-t">
-  <div class="wrap">
-    <h2 class="sr-only" id="canais-t">
-      Canais
-    </h2>
-    <ul class="channels channels--linha">
-      <li>
-        <span>Produções e eventos</span>
-        <a href={producoes.link} target="_blank" rel="noopener">
-          WhatsApp {producoes.visivel}
-        </a>
-      </li>
-      <li>
-        <span>Proprietários</span>
-        <a href={proprietarios.link} target="_blank" rel="noopener">
-          WhatsApp {proprietarios.visivel}
-        </a>
-      </li>
-      <li>
-        <span>E-mail</span>
-        <a href={`mailto:${email}`}>{email}</a>
-      </li>
-      <li>
-        <span>Instagram</span>
-        <a href={instagram} target="_blank" rel="noopener">
-          @luciana.mantel
-        </a>
-      </li>
-      <li>
-        <span>Atendemos todo o Brasil</span>CRECI SP 283520
-      </li>
-    </ul>
-  </div>
-</section>

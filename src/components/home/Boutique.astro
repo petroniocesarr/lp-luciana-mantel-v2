@@ -1,0 +1,39 @@
+---
+// O que é a boutique, como trabalha e qual o propósito: três blocos curtos, sem texto longo
+const pilares = [
+  {
+    t: 'O que é',
+    p: 'Uma boutique de imóveis com curadoria assertiva: modernos, clássicos e contemporâneos, na cidade, na praia e no campo.',
+  },
+  {
+    t: 'Como trabalhamos',
+    p: 'Conhecemos cada imóvel de perto e indicamos o cenário certo para cada produção ou evento, acompanhando todo o processo.',
+  },
+  {
+    t: 'Nosso propósito',
+    p: 'Conectar os melhores imóveis aos mercados publicitário, audiovisual e de eventos, nacionais e internacionais.',
+  },
+];
+---
+
+<section class="section boutique" id="boutique" aria-labelledby="boutique-t">
+  <div class="wrap">
+    <div class="section__head">
+      <p class="eyebrow" data-fade>
+        <span data-num /> Boutique de Casas
+      </p>
+      <h2 class="h2" id="boutique-t" data-split>
+        O imóvel certo para <em>cada história</em>.
+      </h2>
+    </div>
+    <ul class="pilares" data-stagger>
+      {pilares.map((x, i) => (
+        <li>
+          <b>{String(i + 1).padStart(2, '0')}</b>
+          <h3>{x.t}</h3>
+          <p>{x.p}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

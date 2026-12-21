@@ -25,7 +25,8 @@
         "foto": "im02.webp",
         "nome": "Apartamento clássico de pé-direito duplo com piano e sacada"
       }
-    ]
+    ],
+    "capa": "im07.webp"
   },
   {
     "id": "casas-na-cidade",
@@ -63,7 +64,8 @@
         "foto": "im21.webp",
         "nome": "Mansão neoclássica com palmeiras imperiais"
       }
-    ]
+    ],
+    "capa": "im03.webp"
   },
   {
     "id": "casas-de-praia",
@@ -81,7 +83,8 @@
         "foto": "lm01.webp",
         "nome": "Imóvel sobre o mar com deck e raia"
       }
-    ]
+    ],
+    "capa": "lm30.webp"
   },
   {
     "id": "casas-de-campo",
@@ -109,7 +112,8 @@
         "foto": "im22.webp",
         "nome": "Imóvel com biblioteca, janelas em arco e vista para o campo"
       }
-    ]
+    ],
+    "capa": "im14.webp"
   },
   {
     "id": "sitios-e-fazendas",
@@ -137,6 +141,7 @@
         "foto": "im23.webp",
         "nome": "Sede com biblioteca em madeira e lustre de cristal"
       }
-    ]
+    ],
+    "capa": "im13.webp"
   }
 ]

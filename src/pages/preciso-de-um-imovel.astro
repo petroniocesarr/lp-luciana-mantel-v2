@@ -1,0 +1,39 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/comum/PageHero.astro';
+import ConteACena from '../components/home/ConteACena.astro';
+import Acervo from '../components/home/Acervo.astro';
+import SecaoSet from '../components/home/SecaoSet.astro';
+import SecaoFaq from '../components/home/SecaoFaq.astro';
+import CtaBriefing from '../components/home/CtaBriefing.astro';
+import { linkBriefing } from '../data/contatos';
+const b = import.meta.env.BASE_URL;
+---
+
+<Base
+  title="Preciso de um imóvel | Luciana Mantel"
+  description="Encontre o imóvel certo para a sua produção ou evento. Conte a cena e a nossa curadoria busca no acervo, sem custo."
+  path="preciso-de-um-imovel/"
+  perfil="quer"
+>
+  <PageHero
+    fotos={['im03.webp', 'im08.webp', 'im14.webp', 'im09.webp']}
+    eyebrow="Preciso de um imóvel"
+    titulo="Procurando <em>o imóvel certo</em> para a sua produção ou evento?"
+    texto="Conte a cena e a nossa curadoria encontra o imóvel, em todo o Brasil."
+  >
+    <div class="page-hero__actions" data-fade>
+      <a class="btn btn--destaque" href={linkBriefing} target="_blank" rel="noopener" data-magnetic>
+        Enviar briefing <i class="btn__arrow" />
+      </a>
+      <a class="btn btn--glass" href={`${b}imoveis/`} data-magnetic>
+        Explorar locações <i class="btn__arrow" />
+      </a>
+    </div>
+  </PageHero>
+  <ConteACena />
+  <Acervo />
+  <SecaoSet />
+  <SecaoFaq />
+  <CtaBriefing />
+</Base>

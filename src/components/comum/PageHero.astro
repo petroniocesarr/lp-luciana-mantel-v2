@@ -1,0 +1,39 @@
+---
+// Hero das páginas internas: as fotos trocam sozinhas, com zoom lento
+interface Props {
+  fotos: string[];
+  eyebrow?: string;
+  titulo: string;
+  texto?: string;
+}
+const { fotos, eyebrow, titulo, texto } = Astro.props;
+const b = import.meta.env.BASE_URL;
+---
+
+<section class="page-hero">
+  <div class="page-hero__bg" data-troca>
+    {fotos.map((f, i) => (
+      <img
+        class={i === 0 ? 'is-on' : ''}
+        src={`${b}media/img/${f}`}
+        alt=""
+        loading={i === 0 ? 'eager' : 'lazy'}
+        decoding="async"
+      />
+    ))}
+  </div>
+  <div class="wrap">
+    {eyebrow && (
+      <p class="eyebrow" data-fade>
+        {eyebrow}
+      </p>
+    )}
+    <h1 class="display" data-split set:html={titulo} />
+    {texto && (
+      <p class="lead" data-fade>
+        {texto}
+      </p>
+    )}
+    <slot />
+  </div>
+</section>

@@ -1,122 +1,62 @@
 ---
 import logo from '../../assets/logo-uma-linha.svg?raw';
-import { linkBriefing, linkCadastro } from '../../data/contatos';
 const b = import.meta.env.BASE_URL;
+// Fotos da capa: surgem uma após a outra depois da animação da logo e seguem trocando sozinhas
+const fotos = [
+  { src: 'hero-im08', alt: 'Sala ampla com forro de madeira, sofás claros e vista aberta para a cidade', grande: true },
+  { src: 'hero-im17', alt: 'Sala de pé-direito duplo com escada, terraço e vista para a cidade', grande: true },
+  { src: 'im03', alt: 'Casa contemporânea com piscina de borda infinita e vista para a cidade' },
+  { src: 'hero-im06', alt: 'Sala integrada ao jardim, com piscina e vista para a cidade', grande: true },
+  { src: 'im14', alt: 'Sala com parede de pedra e vista para colinas e lago' },
+  { src: 'hero-im09', alt: 'Casarão de fazenda com alameda de palmeiras imperiais e fonte', grande: true },
+];
 ---
 
-<section class="hero" data-hero aria-label="Destaques do acervo">
+<section class="hero" data-hero aria-label="Boutique de Casas Luciana Mantel">
   <div class="hero__stage" data-hero-stage>
     <div class="hero__media">
-      <img
-        data-slide
-        data-id="LM 08"
-        data-style="Contemporânea"
-        data-light="Tarde solar"
-        class="is-active"
-        src={`${b}media/img/hero-im08.webp`}
-        srcset={`${b}media/img/hero-im08-960.webp 960w, ${b}media/img/hero-im08.webp 1920w`}
-        sizes="100vw"
-        alt="Sala ampla com forro de madeira, sofás claros e vista aberta para a cidade"
-        width="1920"
-        height="1080"
-        loading="eager"
-        fetchpriority="high"
-        decoding="async"
-      />
-      <img
-        data-slide
-        data-id="LM 17"
-        data-style="Contemporânea"
-        data-light="Tarde solar"
-        class
-        src={`${b}media/img/hero-im17.webp`}
-        srcset={`${b}media/img/hero-im17-960.webp 960w, ${b}media/img/hero-im17.webp 1920w`}
-        sizes="100vw"
-        alt="Sala de pé-direito duplo com escada, terraço e vista para a cidade"
-        width="1920"
-        height="1080"
-        loading="lazy"
-        fetchpriority="auto"
-        decoding="async"
-      />
-      <img
-        data-slide
-        data-id="LM 06"
-        data-style="Contemporânea"
-        data-light="Tarde solar"
-        class
-        src={`${b}media/img/hero-im06.webp`}
-        srcset={`${b}media/img/hero-im06-960.webp 960w, ${b}media/img/hero-im06.webp 1920w`}
-        sizes="100vw"
-        alt="Sala integrada ao jardim, com piscina e vista para a cidade"
-        width="1920"
-        height="1080"
-        loading="lazy"
-        fetchpriority="auto"
-        decoding="async"
-      />
-      <img
-        data-slide
-        data-id="LM 09"
-        data-style="Fazenda"
-        data-light="Tarde solar"
-        class
-        src={`${b}media/img/hero-im09.webp`}
-        srcset={`${b}media/img/hero-im09-960.webp 960w, ${b}media/img/hero-im09.webp 1920w`}
-        sizes="100vw"
-        alt="Casarão de fazenda com alameda de palmeiras imperiais e fonte"
-        width="1920"
-        height="1080"
-        loading="lazy"
-        fetchpriority="auto"
-        decoding="async"
-      />
+      {fotos.map((f, i) => (
+        <img
+          data-slide
+          class={i === 0 ? 'is-active' : ''}
+          src={`${b}media/img/${f.src}.webp`}
+          srcset={f.grande ? `${b}media/img/${f.src}-960.webp 960w, ${b}media/img/${f.src}.webp 1920w` : undefined}
+          sizes={f.grande ? '100vw' : undefined}
+          alt={f.alt}
+          width={f.grande ? 1920 : 1344}
+          height={f.grande ? 1080 : 756}
+          loading={i === 0 ? 'eager' : 'lazy'}
+          fetchpriority={i === 0 ? 'high' : 'auto'}
+          decoding="async"
+        />
+      ))}
     </div>
-    <canvas class="hero__canvas" data-hero-canvas aria-hidden="true"></canvas>
+    <canvas class="hero__canvas" data-hero-canvas aria-hidden="true" />
   </div>
   <div class="hero__content" data-hero-content>
-    <p class="hero__marca">
+    <p class="hero__marca" data-hero-in>
       <span class="logo-linha">
         <span class="sr-only">Luciana Mantel</span>
         <Fragment set:html={logo} />
       </span>
     </p>
-    <div class="hero__text" data-so="quer">
-      <h1 class="display hero__title">
-        Procurando <em>o imóvel certo</em> para a sua produção ou evento?
+    <div class="hero__text">
+      <h1 class="display hero__title" data-hero-title>
+        Os melhores imóveis do Brasil para <em>produções e eventos.</em>
       </h1>
-      <p class="lead">
-        A Boutique de Casas Luciana Mantel encontra imóveis de alto padrão para os mercados publicitário, audiovisual e
-        de eventos.
+      <p class="lead" data-hero-in>
+        Boutique de Casas Luciana Mantel: curadoria de imóveis de alto padrão para os mercados publicitário,
+        audiovisual e de eventos.
       </p>
     </div>
-    <div class="hero__text" data-so="tem">
-      <h1 class="display hero__title">
-        Você tem um imóvel e gostaria de <em>rentabilizá-lo?</em>
-      </h1>
-      <p class="lead">
-        A Boutique de Casas Luciana Mantel apresenta o seu imóvel aos mercados publicitário, audiovisual e de eventos.
-      </p>
-    </div>
-    <div class="hero__actions" data-so="quer">
-      <a class="btn btn--destaque" href={linkBriefing} target="_blank" rel="noopener" data-magnetic>
-        Enviar briefing <i class="btn__arrow"></i>
+    <div class="hero__actions">
+      <a class="btn btn--destaque" href="#escolha" data-magnetic>
+        Escolha o seu caminho <i class="btn__arrow" />
       </a>
-      <a class="btn btn--glass" href={`${b}imoveis/`} data-magnetic>
-        Explorar locações <i class="btn__arrow"></i>
+      <a class="btn btn--glass" href="#boutique" data-magnetic>
+        Conheça a boutique <i class="btn__arrow" />
       </a>
     </div>
-    <div class="hero__actions" data-so="tem">
-      <a class="btn btn--destaque" href={linkCadastro} target="_blank" rel="noopener" data-magnetic>
-        Quero cadastrar meu imóvel <i class="btn__arrow"></i>
-      </a>
-    </div>
-    <button type="button" class="hero__perfil" data-trocar-perfil hidden>
-      <span>Você escolheu</span> <b data-so="tem">Tenho um imóvel</b>
-      <b data-so="quer">Preciso de um imóvel</b> <u>Trocar</u>
-    </button>
   </div>
-  <span class="hero__scroll" aria-hidden="true">
-    Role
-  </span>
+  <span class="hero__scroll" aria-hidden="true">Role</span>
 </section>

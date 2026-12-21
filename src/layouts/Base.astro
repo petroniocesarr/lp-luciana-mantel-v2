@@ -13,8 +13,9 @@ interface Props {
   description: string;
   path?: string;
   jsonLd?: unknown;
+  perfil?: 'tem' | 'quer';
 }
-const { title, description, path = '', jsonLd } = Astro.props;
+const { title, description, path = '', jsonLd, perfil } = Astro.props;
 const b = import.meta.env.BASE_URL;
 const dominio = 'https://www.lucianamantel.com.br/';
 const url = dominio + path;
@@ -39,16 +40,17 @@ const url = dominio + path;
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="preload" href={`${b}fonts/axiforma-regular.woff2`} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={`${b}fonts/axiforma-light.woff2`} as="font" type="font/woff2" crossorigin />
-    <script is:inline>
+    <script is:inline data-perfil={perfil}>
       (function () {
         var h = document.documentElement;
         h.classList.add('js');
         try {
           if (sessionStorage.getItem('lm-seen')) h.classList.add('is-skip');
-          // Perfil escolhido na tela de entrada: adapta a página antes de pintar
-          var perfil = sessionStorage.getItem('lm-perfil');
+                    // Páginas de caminho fixam o perfil; nas demais vale o que foi escolhido na home
+          var daPagina = document.currentScript && document.currentScript.dataset.perfil;
+          if (daPagina) sessionStorage.setItem('lm-perfil', daPagina);
+          var perfil = daPagina || sessionStorage.getItem('lm-perfil');
           if (perfil) h.setAttribute('data-perfil', perfil);
-          else if (document.currentScript && document.currentScript.dataset.home) h.classList.add('gate-open');
         } catch (e) {}
       })();
     </script>
@@ -62,7 +64,7 @@ const url = dominio + path;
     <Progress />
     <Header />
     <Menu />
-    <main>
+    <main data-pagina-perfil={perfil}>
       <slot />
     </main>
     <Footer />

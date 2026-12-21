@@ -33,11 +33,16 @@ var ambient = () => document.getElementById(`ambient`),
     } catch {
       return null;
     }
-  },
-  isGateOpen = () => root.classList.contains(`gate-open`);
+  };
 function syncRoot() {
   root.classList.add(`js`);
-  let e = getPerfil();
+  // Páginas de cada caminho fixam o perfil
+  let pp = document.querySelector(`main`)?.dataset.paginaPerfil;
+  if (pp)
+    try {
+      sessionStorage.setItem(PERFIL_KEY, pp);
+    } catch {}
+  let e = pp || getPerfil();
   (e && root.setAttribute(`data-perfil`, e),
     root.classList.toggle(`is-booted`, state.booted),
     root.classList.toggle(`sound-on`, state.sound));
@@ -153,7 +158,7 @@ function runPreloader(e) {
     .add(() => e({ instant: !1 }))
     .to(t, { autoAlpha: 0, duration: 0.9, ease: `power2.out` }, `<`)
     .add(() => {
-      ((state.booted = !0), syncRoot(), isGateOpen() || lenis?.start(), warmRest());
+      ((state.booted = !0), syncRoot(), lenis?.start(), warmRest());
     });
 }
 function warmRest() {
@@ -174,24 +179,44 @@ function splitLines(e) {
 function playIntro({ instant: e }) {
   let t = $(`[data-header]`),
     n = e ? 0.15 : 0.5;
-  ($(`[data-hero]`) ||
+  if (!$(`[data-hero]`)) {
     gsap.fromTo(
       t,
       { yPercent: -100, opacity: 0 },
       { yPercent: 0, opacity: 1, duration: 1.2, ease: EASE, delay: n, clearProps: `transform,opacity` },
-    ),
-    $(`[data-hero]`) &&
-      (hero?.fadeIn(e ? 1.2 : 2),
-      gsap
-        .timeline({ delay: n })
-        .fromTo(
-          $$(`.hero__actions .btn`),
-          { y: 50, opacity: 0 },
-          { y: 0, opacity: 1, duration: 1.3, ease: EASE, stagger: 0.12 },
-          0.2,
-        )
-        .fromTo(`.hero__scroll`, { opacity: 0 }, { opacity: 1, duration: 1 }, 1.1),
-      e && warmRest()));
+    );
+    return;
+  }
+  hero?.fadeIn(e ? 1.2 : 1.4);
+  // Capa: primeiro as fotos, uma após a outra; depois o texto entra
+  let texto = () => {
+    let titulo = $(`[data-hero-title]`),
+      tl = gsap.timeline();
+    if (titulo && !reduceMotion) {
+      let linhas = splitLines(titulo).lines;
+      (gsap.set(titulo, { opacity: 1 }),
+        tl.from(linhas, { yPercent: 115, duration: 1.3, ease: EASE, stagger: 0.1 }, 0.15));
+    } else titulo && tl.set(titulo, { opacity: 1 }, 0);
+    tl.fromTo(
+      $$(`[data-hero-in]`),
+      { y: 30, opacity: 0 },
+      { y: 0, opacity: 1, duration: 1.2, ease: EASE, stagger: 0.25 },
+      0,
+    )
+      .fromTo(
+        $$(`.hero__actions .btn`),
+        { y: 40, opacity: 0 },
+        { y: 0, opacity: 1, duration: 1.2, ease: EASE, stagger: 0.12 },
+        0.7,
+      )
+      .fromTo(`.hero__scroll`, { opacity: 0 }, { opacity: 1, duration: 1 }, 1.2);
+  };
+  if (e || reduceMotion || !hero?.intro) (gsap.delayedCall(n, texto), e && warmRest());
+  else {
+    let feito = !1,
+      vai = () => feito || ((feito = !0), texto());
+    (hero.intro().then(vai), setTimeout(vai, 7e3));
+  }
 }
 var pendingSplits = [];
 function revealSplit(e) {
@@ -220,7 +245,7 @@ function initPage() {
   ((pageCtx = gsap.context(() => {
     if (e) {
       let e = $(`[data-hero]`);
-      (gsap.set(`.hero__actions .btn`, { opacity: 0 }),
+      (gsap.set(`.hero__actions .btn, [data-hero-in], [data-hero-title], .hero__scroll`, { opacity: 0 }),
         (hero = createHero(e, { reduce: reduceMotion })),
         reduceMotion ||
           gsap
@@ -395,6 +420,8 @@ function initPage() {
         ));
   })),
     bindAcervo(),
+    bindEscolher(),
+    bindTroca(),
     bindPressMore(),
     bindPrints(),
     bindForms(),
@@ -621,67 +648,38 @@ function destroyPage() {
     ScrollTrigger.getAll().forEach((e) => e.kill()),
     toggleMenu(!1));
 }
-function openGate() {
-  let e = $(`[data-gate]`);
-  if (!e) return Promise.resolve(!1);
-  (root.classList.add(`gate-open`), lenis?.stop());
-  let t = $$(`[data-perfil]`, e);
-  return (
-    gsap.fromTo(t, { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, duration: 1.1, ease: EASE, stagger: 0.12 }),
-    setTimeout(() => e.focus({ preventScroll: !0 }), 300),
-    new Promise((n) => {
-      let r = (r) => {
-        let i = r.currentTarget.dataset.perfil;
-        t.forEach((e) => {
-          e.onclick = null;
-        });
-        try {
-          sessionStorage.setItem(PERFIL_KEY, i);
-        } catch {}
-        (root.setAttribute(`data-perfil`, i),
-          window.dataLayer?.push({ event: `escolha_perfil`, perfil: i }),
-          window.scrollTo(0, 0),
-          lenis?.scrollTo(0, { immediate: !0, force: !0 }),
-          gsap.to(e, {
-            clipPath: `inset(0% 0% 100% 0%)`,
-            duration: +!reduceMotion,
-            ease: `expo.inOut`,
-            onComplete: () => {
-              (root.classList.toggle(`gate-open`, !1), gsap.set(e, { clearProps: `clipPath` }), lenis?.start(), n(!0));
-            },
-          }));
-      };
-      t.forEach((e) => {
-        e.onclick = r;
-      });
-    })
-  );
-}
-function depoisDaEscolha() {
-  // Seções do outro caminho estavam ocultas: recalcula setas e medidas
-  window.dispatchEvent(new Event(`resize`));
-  const alvo = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
-  if (alvo) lenis ? lenis.scrollTo(alvo, { immediate: !0, force: !0 }) : alvo.scrollIntoView();
-}
-async function enterPage(e) {
-  $(`[data-gate]`) && !getPerfil()
-    ? (await openGate(),
-      revealPending(),
-      lenis?.resize(),
-      ScrollTrigger.refresh(),
-      depoisDaEscolha(),
-      playIntro({ instant: !0 }))
-    : playIntro(e);
-}
-function bindTrocarPerfil() {
-  $$(`[data-trocar-perfil]`).forEach((e) =>
-    on(e, `click`, (e) => {
+// Escolha do caminho: cards no fim da home e seletor do formulário de contato
+function bindEscolher() {
+  $$(`[data-escolher]`).forEach((el) =>
+    on(el, `click`, () => {
+      let perfil = el.dataset.escolher;
       try {
-        sessionStorage.setItem(PERFIL_KEY, ``);
+        sessionStorage.setItem(PERFIL_KEY, perfil);
       } catch {}
-      $(`[data-gate]`) && (e.preventDefault(), toggleMenu(!1), enterPage({ instant: !0 }));
+      (root.setAttribute(`data-perfil`, perfil), window.dataLayer?.push({ event: `escolha_perfil`, perfil }));
+      // Botões (sem link) trocam o conteúdo na própria página
+      el.tagName === `BUTTON` && (revealPending(), lenis?.resize(), ScrollTrigger.refresh());
     }),
   );
+}
+// Heros das páginas internas: troca automática das fotos
+function bindTroca() {
+  $$(`[data-troca]`).forEach((box) => {
+    let fotos = $$(`img`, box);
+    if (fotos.length < 2 || reduceMotion) return;
+    let i = 0,
+      id = setInterval(() => {
+        if (document.hidden) return;
+        let prox = fotos[(i + 1) % fotos.length];
+        prox.loading = `eager`;
+        if (!prox.complete) return;
+        (fotos[i].classList.remove(`is-on`), (i = (i + 1) % fotos.length), fotos[i].classList.add(`is-on`));
+      }, 5e3);
+    cleanups.push(() => clearInterval(id));
+  });
+}
+function enterPage(e) {
+  playIntro(e);
 }
 var firstLoad = !0;
 async function onPageLoad() {
@@ -693,7 +691,6 @@ async function onPageLoad() {
     !firstLoad && !location.hash && (window.scrollTo(0, 0), lenis?.scrollTo(0, { immediate: !0, force: !0 })),
     lenis?.resize(),
     ScrollTrigger.refresh(),
-    bindTrocarPerfil(),
     firstLoad ? ((firstLoad = !1), runPreloader(enterPage)) : enterPage({ instant: !0 }));
 }
 (initLenis(),
