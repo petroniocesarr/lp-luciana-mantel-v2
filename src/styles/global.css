@@ -4155,3 +4155,16 @@ html[data-perfil] .contato__troca {
     gap: clamp(2rem, 6vw, 8rem);
   }
 }
+
+/* Deck de abertura: fotos na mesma proporção da tela, para a última encaixar na capa */
+.deck img {
+  aspect-ratio: auto;
+  width: 58%;
+  height: 58%;
+}
+@media (width<=48rem) {
+  .deck img {
+    width: 72%;
+    height: 72%;
+  }
+}

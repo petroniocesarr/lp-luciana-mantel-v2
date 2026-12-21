@@ -213,7 +213,7 @@ function playIntro({ instant: e }) {
   if (e || reduceMotion || !$(`[data-deck]`)) (hero?.fadeIn(1.2), gsap.delayedCall(n, texto), e && warmRest());
   else playDeck().then(texto);
 }
-// Abertura exclusiva: fotos quadradas chegam e se empilham como um deck; a última abre e vira a capa.
+// Abertura exclusiva: fotos no formato da tela chegam e se empilham como um deck; a última abre e vira a capa.
 // Durante a animação não aparece menu nem logo.
 function playDeck() {
   let deck = $(`[data-deck]`),
@@ -222,7 +222,7 @@ function playDeck() {
     last = cards[cards.length - 1];
   return new Promise((done) => {
     (gsap.set(deck, { display: `grid`, autoAlpha: 1 }), gsap.set(head, { autoAlpha: 0 }));
-    let cobre = (Math.hypot(window.innerWidth, window.innerHeight) / last.offsetWidth) * 1.02,
+    let cobre = (deck.offsetWidth / last.offsetWidth) * 1.005,
       tl = gsap.timeline({ onComplete: done });
     cards.forEach((c, i) => {
       let lado = i % 2 ? 1 : -1;
