@@ -4243,3 +4243,8 @@ html[data-perfil] .contato__troca {
 html.js:not(.is-skip) .preloader__logo :is(path, rect, polygon, polyline, line) {
   opacity: 0;
 }
+
+/* Capa: a sombra atrás do texto aparece junto com o texto */
+.hero__content:before {
+  opacity: var(--sombra, 1);
+}

@@ -194,6 +194,8 @@ function playIntro({ instant: e }) {
   let texto = () => {
     let titulo = $(`[data-hero-title]`),
       tl = gsap.timeline();
+    // A sombra atrás do texto entra junto com ele, não antes
+    tl.to(`[data-hero-content]`, { '--sombra': 1, duration: 1.6, ease: `power2.out` }, 0);
     if (titulo && !reduceMotion) {
       let linhas = splitLines(titulo).lines;
       (gsap.set(titulo, { opacity: 1 }),
@@ -280,7 +282,8 @@ function initPage() {
   ((pageCtx = gsap.context(() => {
     if (e) {
       let e = $(`[data-hero]`);
-      (gsap.set(`.hero__actions .btn, [data-hero-in], [data-hero-title], .hero__scroll`, { opacity: 0 }),
+      (gsap.set(`[data-hero-content]`, { '--sombra': 0 }),
+        gsap.set(`.hero__actions .btn, [data-hero-in], [data-hero-title], .hero__scroll`, { opacity: 0 }),
         (hero = createHero(e, { reduce: reduceMotion })),
         reduceMotion ||
           gsap
