@@ -1,0 +1,3 @@
+# Versao de revisao: nao indexar
+User-agent: *
+Disallow: /
