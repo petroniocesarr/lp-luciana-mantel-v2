@@ -144,18 +144,14 @@ function runPreloader(e) {
   let c = pronto.then(() =>
       Promise.race([hero?.ready ?? Promise.resolve(), new Promise((e) => setTimeout(e, 2500))]),
     ),
-    l = gsap.to(i, { opacity: 0.5, duration: 0.9, ease: `sine.inOut`, yoyo: !0, repeat: -1, paused: !0 }),
     u = 0.17,
     d = gsap.timeline();
   d.fromTo(i, { scale: 0.96 }, { scale: 1, duration: s.length * u + 1.6, ease: `power1.out` }, 0)
     .set(s, { opacity: 1, stagger: u }, 0.15)
     .to(s, { strokeDashoffset: 0, duration: 0.75, ease: `power2.inOut`, stagger: u }, 0.15)
     .add(() => {
-      (d.pause(),
-        l.play(),
-        c.then(() => {
-          (l.kill(), d.resume());
-        }));
+      // Se a primeira foto ainda não chegou, a logo espera parada (sem piscar) e segue assim que der
+      (d.pause(), c.then(() => d.resume()));
     }, `+=0.25`)
     .to(i, { autoAlpha: 0, duration: 0.7, ease: `power2.in` })
     .add(() => e({ instant: !1 }))
@@ -254,15 +250,10 @@ function initPage() {
             .to(`[data-hero-content]`, { yPercent: -14, opacity: 0, ease: `none` }, 0));
     }
     let t = $(`[data-header]`),
-      n = $(`.manifesto`),
       r = (e, r) => {
+        // O menu fica sempre à mão: só recolhe ao rolar para baixo, e volta ao subir
         (t.classList.toggle(`is-solid`, e > 80),
-          t.classList.toggle(
-            `is-hidden`,
-            n
-              ? n.getBoundingClientRect().bottom > window.innerHeight * 0.5
-              : e > 500 && r === 1 && !root.classList.contains(`menu-open`),
-          ));
+          t.classList.toggle(`is-hidden`, e > 500 && r === 1 && !root.classList.contains(`menu-open`)));
       };
     if (
       (ScrollTrigger.create({
