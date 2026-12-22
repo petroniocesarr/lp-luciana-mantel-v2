@@ -4378,3 +4378,11 @@ html.js:not(.is-skip) .preloader__logo :is(path, rect, polygon, polyline, line) 
     animation: 9s linear infinite alternate kenburns;
   }
 }
+
+/* Subtítulo da capa: sempre em duas linhas de tamanho parecido (no celular quebra conforme a largura) */
+@media (width>48rem) {
+  .hero__text .lead {
+    text-wrap: balance;
+    max-width: 44rem;
+  }
+}
