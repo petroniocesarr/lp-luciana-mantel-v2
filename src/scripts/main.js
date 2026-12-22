@@ -145,19 +145,19 @@ function runPreloader(e) {
       Promise.race([hero?.ready ?? Promise.resolve(), new Promise((e) => setTimeout(e, 2500))]),
     ),
     l = gsap.to(i, { opacity: 0.5, duration: 0.9, ease: `sine.inOut`, yoyo: !0, repeat: -1, paused: !0 }),
-    u = 0.045,
+    u = 0.17,
     d = gsap.timeline();
-  d.fromTo(i, { scale: 0.96 }, { scale: 1, duration: s.length * u + 0.6, ease: `power1.out` }, 0)
-    .set(s, { opacity: 1, stagger: u }, 0.05)
-    .to(s, { strokeDashoffset: 0, duration: 0.5, ease: `power2.inOut`, stagger: u }, 0.05)
+  d.fromTo(i, { scale: 0.96 }, { scale: 1, duration: s.length * u + 1.6, ease: `power1.out` }, 0)
+    .set(s, { opacity: 1, stagger: u }, 0.15)
+    .to(s, { strokeDashoffset: 0, duration: 0.75, ease: `power2.inOut`, stagger: u }, 0.15)
     .add(() => {
       (d.pause(),
         l.play(),
         c.then(() => {
           (l.kill(), d.resume());
         }));
-    }, `+=0.1`)
-    .to(i, { autoAlpha: 0, duration: 0.4, ease: `power2.in` })
+    }, `+=0.25`)
+    .to(i, { autoAlpha: 0, duration: 0.7, ease: `power2.in` })
     .add(() => e({ instant: !1 }))
     .to(t, { autoAlpha: 0, duration: 0.9, ease: `power2.out` }, `<`)
     .add(() => {
@@ -190,7 +190,7 @@ function playIntro({ instant: e }) {
     );
     return;
   }
-  // Capa: primeiro as fotos, uma após a outra; depois o texto entra
+  // Depois da logo a capa abre direto na primeira foto, e o texto entra
   let texto = () => {
     let titulo = $(`[data-hero-title]`),
       tl = gsap.timeline();
@@ -215,45 +215,7 @@ function playIntro({ instant: e }) {
       )
       .fromTo(`.hero__scroll`, { opacity: 0 }, { opacity: 1, duration: 1 }, 1.2);
   };
-  if (e || reduceMotion || !$(`[data-deck]`)) (hero?.fadeIn(1.2), gsap.delayedCall(n, texto), e && warmRest());
-  else playDeck().then(texto);
-}
-// Abertura exclusiva: fotos no formato da tela chegam e se empilham como um deck; a última abre e vira a capa.
-// Durante a animação não aparece menu nem logo.
-function playDeck() {
-  let deck = $(`[data-deck]`),
-    cards = $$(`img`, deck),
-    head = $(`[data-header]`),
-    last = cards[cards.length - 1];
-  return new Promise((done) => {
-    (gsap.set(deck, { display: `grid`, autoAlpha: 1 }), gsap.set(head, { autoAlpha: 0 }));
-    let cobre = (deck.offsetWidth / last.offsetWidth) * 1.005,
-      tl = gsap.timeline({ onComplete: done });
-    cards.forEach((c, i) => {
-      let lado = i % 2 ? 1 : -1;
-      tl.fromTo(
-        c,
-        { xPercent: lado * 130, yPercent: 0, x: 0, y: 0, rotation: lado * 5, scale: 1.04, autoAlpha: 0 },
-        {
-          xPercent: 0,
-          x: (cards.length - 1 - i) * -14,
-          y: (cards.length - 1 - i) * -14,
-          rotation: c === last ? 0 : [-3, 2, -1.5, 2.6, -2][i % 5], // cada foto para em um ângulo próprio
-          scale: 1,
-          autoAlpha: 1,
-          duration: 1.4,
-          ease: EASE,
-        },
-        i * 1.1,
-      );
-    });
-    tl.add(() => hero?.fadeIn(0.4), `+=0.7`)
-      .to(cards.slice(0, -1), { autoAlpha: 0, duration: 0.35 }, `<`)
-      .to(last, { scale: cobre, borderRadius: 0, duration: 1.2, ease: `expo.inOut` }, `<`)
-      .to(deck, { autoAlpha: 0, duration: 0.8, ease: `power2.out` })
-      .set(deck, { display: `none` })
-      .to(head, { autoAlpha: 1, duration: 0.8, clearProps: `opacity,visibility` }, `<`);
-  });
+  (hero?.fadeIn(e ? 1.2 : 1.4), gsap.delayedCall(n, texto), e && warmRest());
 }
 var pendingSplits = [];
 function revealSplit(e) {
