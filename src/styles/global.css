@@ -4316,3 +4316,65 @@ html.js:not(.is-skip) .preloader__logo :is(path, rect, polygon, polyline, line) 
   -webkit-mask-image: linear-gradient(90deg, #0000, #000 3%, #000 97%, #0000);
   mask-image: linear-gradient(90deg, #0000, #000 3%, #000 97%, #0000);
 }
+
+/* ===== VERSÃO 2.4 — nenhuma foto de imóvel parada ===== */
+/* Cada foto tem um movimento lento e contínuo: zoom ou deslocamento lateral, alternando entre vizinhas.
+   Usa scale/translate (e não transform) para somar com o hover e com a rolagem, sem brigar com eles. */
+@keyframes foto-zoom {
+  from {
+    scale: 1;
+  }
+  to {
+    scale: 1.14;
+  }
+}
+@keyframes foto-lateral {
+  from {
+    scale: 1.14;
+    translate: -3.2% 0;
+  }
+  to {
+    scale: 1.14;
+    translate: 3.2% 0;
+  }
+}
+.house__foto,
+.casa__foto {
+  display: block;
+  overflow: hidden;
+}
+.house__foto img,
+.casa__foto img {
+  display: block;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cat__foto img,
+  .house__foto img,
+  .casa__foto img,
+  .escolha__foto img,
+  .clip__media img,
+  .cta__bg img {
+    animation: foto-zoom 16s ease-in-out infinite alternate;
+  }
+  .cats li:nth-child(even) .cat__foto img,
+  .houses li:nth-child(even) .house__foto img,
+  .escolha__cards > :nth-child(even) .escolha__foto img,
+  .set__grid > :nth-child(even) .clip__media img,
+  .casa__foto img {
+    animation-name: foto-lateral;
+    animation-duration: 18s;
+  }
+  /* Vizinhas não começam no mesmo ponto do movimento */
+  .cats li:nth-child(3n) .cat__foto img,
+  .houses li:nth-child(3n) .house__foto img {
+    animation-delay: -6s;
+  }
+  .cats li:nth-child(3n + 2) .cat__foto img,
+  .houses li:nth-child(3n + 2) .house__foto img {
+    animation-delay: -11s;
+  }
+  /* Topo das páginas internas: o zoom não para quando chega ao fim */
+  .page-hero__bg img.is-on {
+    animation: 9s linear infinite alternate kenburns;
+  }
+}

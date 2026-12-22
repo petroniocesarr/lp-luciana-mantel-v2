@@ -33,14 +33,16 @@ const fotos = [c.capa, ...c.imoveis.map((i) => i.foto)];
               data-print-open={`${c.id}-${i.foto}`}
               aria-label={`Ampliar ${i.codigo}: ${i.nome}`}
             >
-              <img
-                src={`${b}media/img/${i.foto}`}
-                alt={i.nome}
-                width="1344"
-                height="756"
-                loading="lazy"
-                decoding="async"
-              />
+              <span class="house__foto">
+                <img
+                  src={`${b}media/img/${i.foto}`}
+                  alt={i.nome}
+                  width="1344"
+                  height="756"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </span>
               <span class="house__codigo">{i.codigo}</span>
             </button>
           </li>
@@ -58,7 +60,9 @@ const fotos = [c.capa, ...c.imoveis.map((i) => i.foto)];
           ×
         </button>
         <article class="casa__ficha">
-          <img src={`${b}media/img/${i.foto}`} alt={i.nome} width="1344" height="756" loading="lazy" />
+          <span class="casa__foto">
+            <img src={`${b}media/img/${i.foto}`} alt={i.nome} width="1344" height="756" loading="lazy" />
+          </span>
           <div class="casa__texto">
             <p class="casa__codigo">{i.codigo}</p>
             <h2 class="casa__nome">{i.nome}</h2>
