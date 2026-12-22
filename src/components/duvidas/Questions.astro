@@ -69,7 +69,6 @@ const busca = (q: string, r: string) =>
             {c.perguntas.map((x, i) => (
               <details class="faq__item" data-faq-item data-busca={busca(x.q, x.r)}>
                 <summary>
-                  <span>{String(i + 1).padStart(2, '0')}</span>
                   <strong>{x.q}</strong>
                   <i aria-hidden="true" />
                 </summary>

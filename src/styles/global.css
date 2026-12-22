@@ -4386,3 +4386,11 @@ html.js:not(.is-skip) .preloader__logo :is(path, rect, polygon, polyline, line) 
     max-width: 44rem;
   }
 }
+
+/* Sem numeração: dúvidas ocupam a linha toda e a resposta alinha com a pergunta */
+.faq__item summary {
+  grid-template-columns: 1fr 1.25rem;
+}
+.faq__resposta {
+  padding-left: 0;
+}
